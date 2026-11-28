@@ -1,0 +1,55 @@
+\BLOCK{macro tables(items)}
+\BLOCK{for tbl in items}
+\BLOCK{if tbl.headers}
+\begin{table}[H]
+\centering
+\BLOCK{if tbl.caption}
+\caption{\VAR{tbl.caption | tex}}
+\BLOCK{endif}
+\begin{tabularx}{\textwidth}{*{\VAR{tbl.headers | length}}{>{\raggedright}X}}
+\toprule
+\BLOCK{for header in tbl.headers}\VAR{header | tex}\BLOCK{if not loop.last} & \BLOCK{endif}\BLOCK{endfor} \tabularnewline
+\midrule
+\BLOCK{for row in tbl.rows}
+\BLOCK{for cell in row}\VAR{cell | tex}\BLOCK{if not loop.last} & \BLOCK{endif}\BLOCK{endfor} \tabularnewline
+\BLOCK{endfor}
+\bottomrule
+\end{tabularx}
+\end{table}
+\BLOCK{endif}
+\BLOCK{endfor}
+\BLOCK{endmacro}
+
+\BLOCK{macro codes(code_blocks, owner_title="")}
+\BLOCK{if code_blocks}
+\VAR{code_blocks | code_tex(owner_title)}
+\BLOCK{endif}
+\BLOCK{endmacro}
+
+\BLOCK{macro equipment_list(equipment)}
+\BLOCK{if equipment}
+\begin{itemize}
+\BLOCK{for item in equipment}
+  \item \VAR{item | tex}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+\BLOCK{endmacro}
+
+\BLOCK{macro report_steps(steps)}
+\BLOCK{for step in steps}
+\subsection*{步骤 \VAR{step.index}\quad \VAR{step.step_title | tex}}
+\VAR{step.description | tex_rich}
+\VAR{codes(step.code_blocks, step.step_title)}
+\BLOCK{for fig in step.figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{\VAR{fig.path}}
+\BLOCK{if fig.caption}
+\caption{\VAR{fig.caption | tex}}
+\BLOCK{endif}
+\end{figure}
+\BLOCK{endfor}
+\VAR{tables(step.tables)}
+\BLOCK{endfor}
+\BLOCK{endmacro}

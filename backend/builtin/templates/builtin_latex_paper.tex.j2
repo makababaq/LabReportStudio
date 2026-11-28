@@ -1,0 +1,49 @@
+\BLOCK{import "report_blocks.tex.j2" as blocks}
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{float,caption}
+\usepackage{fvextra}
+\captionsetup{labelformat=empty}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries \VAR{title | tex}\par}
+  \vspace{0.8em}
+  \begin{tabular}{@{}r@{\quad}l@{\quad}r@{\quad}l@{}}
+    姓名 & \VAR{cover_meta.student_name | tex} & 学号 & \VAR{cover_meta.student_id | tex} \\
+    课程 & \VAR{cover_meta.course_name | tex} & 班级 & \VAR{cover_meta.class_name | tex} \\
+    指导教师 & \VAR{cover_meta.instructor | tex} & 实验日期 & \VAR{cover_meta.experiment_date | tex} \\
+  \end{tabular}
+\end{center}
+
+% labreport-body-start
+\section{实验目的}
+\VAR{objective.content | tex_rich}
+\VAR{blocks.codes(objective.code_blocks)}
+\VAR{blocks.tables(objective.tables)}
+
+\section{实验原理}
+\VAR{principle.content | tex_rich}
+\VAR{blocks.codes(principle.code_blocks)}
+\VAR{blocks.tables(principle.tables)}
+
+\section{实验器材}
+\VAR{blocks.equipment_list(equipment)}
+
+\section{实验步骤}
+\VAR{blocks.report_steps(steps)}
+
+\section{数据分析}
+\VAR{data_analysis.content | tex_rich}
+\VAR{blocks.codes(data_analysis.code_blocks)}
+\VAR{blocks.tables(data_analysis.tables)}
+
+\section{结论与误差}
+\VAR{conclusion_and_error.content | tex_rich}
+\VAR{blocks.codes(conclusion_and_error.code_blocks)}
+\VAR{blocks.tables(conclusion_and_error.tables)}
+% labreport-body-end
+\end{document}

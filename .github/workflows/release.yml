@@ -1,0 +1,55 @@
+name: Windows portable release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows-portable:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install build dependencies
+        run: python -m pip install -r packaging/requirements-build.txt
+      - name: Audit, build and verify the Windows package
+        shell: pwsh
+        env:
+          VITE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: .\packaging\build_windows.ps1
+      - name: Publish portable ZIP and checksum
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $zip = 'dist/LabReportStudio-win64-portable.zip'
+          $files = @($zip, "$zip.sha256")
+          foreach ($document in @('LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md')) {
+            if (-not (Test-Path -LiteralPath "dist/LabReportStudio/$document" -PathType Leaf)) {
+              throw "Missing release document: $document"
+            }
+          }
+          $source = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/archive/$env:GITHUB_SHA.zip"
+          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:RELEASE_TAG @files --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $env:RELEASE_TAG @files --repo $env:GITHUB_REPOSITORY --verify-tag `
+              --title "LabReport Studio $env:RELEASE_TAG" --notes "Windows x64 portable build. [Source for this build]($source)."
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

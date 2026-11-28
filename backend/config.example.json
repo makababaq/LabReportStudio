@@ -1,0 +1,122 @@
+{
+  "base_url": "https://api.openai.com/v1",
+  "api_key": "",
+  "vision_model": "gpt-4o",
+  "refine_model": "gpt-4o-mini",
+  "default_cover_meta": {
+    "student_name": "",
+    "student_id": "",
+    "course_name": "",
+    "class_name": "",
+    "major": "",
+    "instructor": "",
+    "experiment_date": ""
+  },
+  "custom_output_dir": "",
+  "providers": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "preset": true,
+      "base_url": "https://api.deepseek.com",
+      "api_key": "",
+      "models": ["deepseek-flash", "deepseek-v4-pro"],
+      "supports_vision_models": ["deepseek-flash"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "dashscope",
+      "name": "阿里云百炼 / 通义千问",
+      "preset": true,
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key": "",
+      "models": ["qwen-vl-max", "qwen-vl-plus", "qwen-plus"],
+      "supports_vision_models": ["qwen-vl-*"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 BigModel",
+      "preset": true,
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "api_key": "",
+      "models": ["glm-4v-plus", "glm-4-plus", "glm-4-flash"],
+      "supports_vision_models": ["glm-4v-plus"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "siliconflow",
+      "name": "硅基流动",
+      "preset": true,
+      "base_url": "https://api.siliconflow.cn/v1",
+      "api_key": "",
+      "models": ["Qwen/Qwen2.5-VL-72B-Instruct", "deepseek-ai/DeepSeek-V3", "deepseek-ai/DeepSeek-R1"],
+      "supports_vision_models": ["Qwen/Qwen2.5-VL-72B-Instruct"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "preset": true,
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "",
+      "models": ["gpt-4o", "gpt-4o-mini"],
+      "supports_vision_models": ["gpt-4o", "gpt-4o-mini"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "preset": true,
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key": "",
+      "models": ["gemini-2.5-flash", "gemini-2.5-pro"],
+      "supports_vision_models": ["gemini-2.5-flash", "gemini-2.5-pro"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "preset": true,
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key": "",
+      "models": ["openai/gpt-4o", "deepseek/deepseek-chat"],
+      "supports_vision_models": ["openai/gpt-4o"],
+      "enabled": true,
+      "requires_api_key": true
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "preset": true,
+      "base_url": "http://127.0.0.1:11434/v1",
+      "api_key": "",
+      "models": ["qwen2.5vl:7b", "qwen2.5:14b"],
+      "supports_vision_models": ["qwen2.5vl:7b"],
+      "enabled": true,
+      "requires_api_key": false
+    },
+    {
+      "id": "custom",
+      "name": "自定义 OpenAI 兼容服务",
+      "preset": true,
+      "base_url": "",
+      "api_key": "",
+      "models": [],
+      "supports_vision_models": [],
+      "enabled": true,
+      "requires_api_key": true
+    }
+  ],
+  "routing": {
+    "vision": {"provider_id": "openai", "model": "gpt-4o"},
+    "text": {"provider_id": "openai", "model": "gpt-4o-mini"},
+    "code": null
+  }
+}
